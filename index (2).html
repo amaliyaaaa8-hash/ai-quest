@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AI QUEST — The Future of Intelligence</title>
+<style>
+:root{--bg:#091124;--panel:#141f38;--line:#30415e;--muted:#a7b6d0;--cyan:#75e0ec;--blue:#536ff1}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:#fff;font-family:Inter,system-ui,Arial,sans-serif}
+.wrap{max-width:1050px;margin:auto;padding:20px}.header{display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid #263653;padding-bottom:15px}
+.brand{font-weight:900;letter-spacing:3px}.tag{font-size:10px;letter-spacing:1.5px;color:var(--cyan);font-weight:800}.muted{color:var(--muted)}
+.stats{font-size:13px;text-align:right}.progress{height:7px;background:#293750;border-radius:20px;margin:12px 0 20px;overflow:hidden}.progress div{height:100%;width:0;background:linear-gradient(90deg,#44d9df,#8c6aff);transition:.3s}
+.layout{display:grid;grid-template-columns:160px 1fr;gap:15px}.panel{background:var(--panel);border:1px solid var(--line);border-radius:15px;padding:17px}
+nav{display:flex;flex-direction:column;gap:7px}button{cursor:pointer;color:white;font:inherit}nav button,.secondary{background:#1b2943;border:1px solid transparent;color:#b7c6e0;border-radius:9px;padding:11px;text-align:left;font-size:13px}
+nav button.active{background:#4056a0;color:white}.primary{background:linear-gradient(110deg,#4778f5,#8659e9);border:0;border-radius:10px;padding:12px 18px;font-weight:800}.tile,.option{background:#1a2945;border:1px solid #3a4d70;border-radius:12px;padding:14px;text-align:left;width:100%;margin-top:9px}.option{font-size:14px}.option.correct{border-color:#35d6a0;background:#124333}.option.wrong{border-color:#f17883;background:#492431}.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.hero{text-align:center;padding:35px 20px;background:radial-gradient(ellipse at top,#334a85,#141f38 75%)}.orb{font-size:65px;margin:15px}.hidden{display:none!important}input{width:100%;padding:12px;background:#1a2945;border:1px solid #435779;color:white;border-radius:10px;margin:14px 0}
+h1{font-size:40px;margin:8px}h2{font-size:27px;margin:10px 0}p{line-height:1.55}.feedback{margin-top:14px;padding:14px;border:1px solid var(--line);border-radius:12px}.footer{text-align:center;color:var(--muted);font-size:10px;margin:20px}
+@media(max-width:650px){.wrap{padding:12px}.layout{grid-template-columns:1fr}nav{display:grid;grid-template-columns:repeat(3,1fr)}nav button{text-align:center;padding:9px 4px;font-size:11px}.hero{padding:25px 12px}h1{font-size:32px}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header class="header"><div><div class="brand">✧ AI QUEST</div><div class="tag">THE FUTURE OF INTELLIGENCE</div></div><div class="stats"><b id="xp">0 XP</b><div class="muted" id="rank">NOVICE</div></div></header>
+<div class="muted" style="display:flex;justify-content:space-between;font-size:11px;margin-top:14px"><span>TRAINING PROGRESS</span><span id="count">0 / 7 MISSIONS</span></div><div class="progress"><div id="bar"></div></div>
+<div class="layout"><nav>
+<button class="active" data-page="home">⌂ Home</button><button data-page="missions">◈ Missions</button><button data-page="lab">⚗ AI Lab</button><button data-page="database">▤ Dictionary</button><button data-page="profile">♙ Profile</button>
+</nav><main id="content" aria-live="polite"></main></div>
+<div class="footer">AI QUEST • EDUCATIONAL GAME</div>
+</div>
+<script>
+(()=>{
+const missions=[
+{title:"The First Contact",desc:"A mysterious intelligence has appeared. Discover what makes an AI model work.",q:"What is an AI model?",o:["A physical robot","A system trained on data to learn patterns and make predictions","A computer game"],a:1,ex:"An AI model learns patterns from training data and uses them to produce predictions or answers.",term:"AI Model",points:100},
+{title:"The Prompt Protocol",desc:"The AI is waiting for your instructions. Learn how to communicate effectively.",q:"Which is the best prompt?",o:["Tell me something","Explain APIs in 3 simple steps with examples","Do everything"],a:1,ex:"Good prompts contain clear instructions, context and the expected format.",term:"Prompt Engineering",points:100},
+{title:"Token Decoder",desc:"The AI processes language in small pieces. Discover what they are.",q:"What is a token?",o:["A piece of text processed by an AI model","A password","A computer screen"],a:0,ex:"Tokens can be words, parts of words or punctuation marks.",term:"Token",points:100},
+{title:"API Gateway",desc:"Your AI assistant needs to communicate with other software.",q:"What does an API do?",o:["Connects software applications so they can exchange information","Creates computer chips","Deletes information"],a:0,ex:"API stands for Application Programming Interface. It defines how software systems communicate.",term:"API",points:120},
+{title:"MCP Connection",desc:"Give your AI access to external tools and information.",q:"What is MCP?",o:["Model Context Protocol","Machine Computer Processor","Multiple Code Program"],a:0,ex:"MCP is a standard protocol that connects AI applications with external tools and resources.",term:"MCP",points:150},
+{title:"Distillation Chamber",desc:"A large AI model is expensive. Can you create a smaller version?",q:"What is AI distillation?",o:["Deleting a model","Teaching a smaller model to imitate a larger model","Turning AI into a robot"],a:1,ex:"Distillation transfers knowledge from a larger teacher model to a smaller student model.",term:"Distillation",points:200},
+{title:"The Hallucination Alert",desc:"The AI gives a confident answer, but the information may be false.",q:"What is an AI hallucination?",o:["An incorrect or fabricated AI-generated answer","A computer virus","An AI update"],a:0,ex:"AI hallucinations are outputs that sound convincing but contain false or unsupported information.",term:"Hallucination",points:150}
+];
+const terms=[
+["AI","Artificial Intelligence","Technology that enables computers to perform tasks associated with human intelligence."],
+["LLM","Large Language Model","A model trained on large amounts of text to understand and generate language."],
+["Prompt","Instruction","An instruction or question given to an AI."],
+["Token","Text unit","A small piece of text processed by an AI model."],
+["API","Application Programming Interface","A way for different software applications to communicate."],
+["MCP","Model Context Protocol","A protocol for connecting AI applications with external tools and resources."],
+["Distillation","Model compression","Training a smaller model to imitate a larger model."],
+["Training","Learning process","Adjusting a model using data."],
+["Inference","Model execution","Using a trained model to generate an answer."],
+["Hallucination","Incorrect output","False or unsupported information generated by AI."],
+["Neural Network","Computational model","A system of interconnected computational units."],
+["OPC","Course-specific abbreviation","The exact expansion needs to be confirmed with your teacher."]
+];
+let xp=0,completed=[],page="home",current=0,answered=false,labPromptDone=false,pipeline=[];
+const $=id=>document.getElementById(id);
+function rank(){return xp>=700?"AI ARCHITECT":xp>=400?"AI SPECIALIST":xp>=200?"AI EXPLORER":"NOVICE"}
+function update(){$("xp").textContent=xp+" XP";$("rank").textContent=rank();$("count").textContent=completed.length+" / 7 MISSIONS";$("bar").style.width=(completed.length/7*100)+"%"}
+function go(p){page=p;render()}
+function render(){document.querySelectorAll("[data-page]").forEach(b=>b.classList.toggle("active",b.dataset.page===page));update();({home,missions:showMissions,mission:showMission,lab:showLab,database:showDatabase,profile:showProfile}[page]||home)()}
+function home(){$("content").innerHTML=`<section class="panel hero"><div class="tag">WELCOME TO THE FUTURE</div><div class="orb">🤖</div><h1>AI QUEST</h1><div class="tag">THE FUTURE OF INTELLIGENCE</div><p class="muted">Become an AI explorer. Learn new concepts, solve challenges and unlock the secrets of artificial intelligence.</p><button class="primary" id="start">▶ START YOUR JOURNEY</button></section><div class="grid" style="margin-top:12px"><div class="panel">🎯 <b>7</b><div class="muted">MISSIONS</div></div><div class="panel">⚡ <b>${xp}</b><div class="muted">XP EARNED</div></div></div>`;$("start").onclick=()=>go("missions")}
+function showMissions(){let h='<div class="tag">MAIN CAMPAIGN</div><h2>Mission Control</h2><p class="muted">Complete each challenge to unlock the next mission.</p>';missions.forEach((m,i)=>{let unlocked=i===0||completed.includes(i-1),done=completed.includes(i);h+=`<button class="tile" data-m="${i}" ${unlocked?"":"disabled"}>${done?"✅":unlocked?"🔓":"🔒"} &nbsp; <b>${i+1}. ${m.title}</b><div class="muted" style="font-size:12px;margin:6px 0 0 28px">${m.points} XP • ${done?"COMPLETED":unlocked?"AVAILABLE":"LOCKED"}</div></button>`});$("content").innerHTML=h;document.querySelectorAll("[data-m]").forEach(b=>b.onclick=()=>{current=+b.dataset.m;answered=false;go("mission")})}
+function showMission(){let m=missions[current];$("content").innerHTML=`<section class="panel"><button class="secondary" id="back">← Missions</button><div class="tag" style="margin-top:20px">MISSION ${current+1} / 7</div><h2>${m.title}</h2><div class="panel" style="background:#243657"><div style="font-size:30px">🛰️</div><div class="tag">MISSION BRIEFING</div><p>${m.desc}</p></div><h3>${m.q}</h3><div id="answers">${m.o.map((o,i)=>`<button class="option" data-a="${i}">${String.fromCharCode(65+i)}. ${o}</button>`).join("")}</div><div id="feedback"></div></section>`;$("back").onclick=()=>go("missions");document.querySelectorAll("[data-a]").forEach(b=>b.onclick=()=>{if(answered)return;answered=true;let correct=+b.dataset.a===m.a;if(correct&&!completed.includes(current)){completed.push(current);xp+=m.points}document.querySelectorAll("[data-a]").forEach(x=>{x.disabled=true;if(+x.dataset.a===m.a)x.classList.add("correct");else if(x===b)x.classList.add("wrong")});$("feedback").innerHTML=`<div class="feedback"><b style="color:${correct?"#55e6b0":"#ff929a"}">${correct?"✓ CORRECT!":"✕ NOT QUITE!"} ${correct?"+"+m.points+" XP":""}</b><p class="muted">${m.ex}</p><div class="tag">CONCEPT: ${m.term.toUpperCase()}</div><button class="primary" id="next" style="width:100%;margin-top:12px">${current===6?"FINISH":"NEXT MISSION →"}</button></div>`;update();$("next").onclick=()=>{if(correct&&current<6){current++;answered=false;render()}else go("missions")}})}
+function showLab(){$("content").innerHTML=`<div class="tag">EXPERIMENT ZONE</div><h2>AI Laboratory ⚗️</h2><section class="panel"><div class="tag">EXPERIMENT 01</div><h3>Prompt Engineering</h3><p class="muted">Choose the best instruction for an AI assistant.</p><div id="laboptions"></div><div id="labresult"></div></section><section class="panel" style="margin-top:12px"><div class="tag">EXPERIMENT 02</div><h3>Build an AI pipeline</h3><p class="muted">Select the steps in the correct order.</p><div id="pipebuttons" class="grid"></div><p id="piperesult" class="muted">Your sequence: not started</p></section>`;["Tell me something about business.","Explain entrepreneurship in simple English, with three examples.","Business??"].forEach((o,i)=>{let b=document.createElement("button");b.className="option";b.textContent=o;b.onclick=()=>{if(labPromptDone)return;labPromptDone=true;let ok=i===1;if(ok)xp+=50;$("labresult").innerHTML=`<p style="color:${ok?"#55e6b0":"#ff929a"}">${ok?"Excellent! +50 XP":"The second option is best."}</p><p class="muted">A good prompt includes context, a clear task and the desired output.</p>`;document.querySelectorAll("#laboptions button").forEach(x=>x.disabled=true);update()};$("laboptions").appendChild(b)});let names=["Training data","Model training","Trained model","Inference"];names.forEach((n,i)=>{let b=document.createElement("button");b.className="secondary";b.textContent=n;b.onclick=()=>{if(pipeline.includes(i))return;pipeline.push(i);b.disabled=true;$("piperesult").textContent="Your sequence: "+pipeline.map(x=>names[x]).join(" → ");if(pipeline.length===4){let ok=pipeline.every((x,j)=>x===j);if(ok)xp+=50;$("piperesult").textContent=ok?"Perfect sequence! +50 XP":"Incorrect order. Refresh this page to retry.";update()}};$("pipebuttons").appendChild(b)})}
+function showDatabase(){$("content").innerHTML='<div class="tag">KNOWLEDGE LIBRARY</div><h2>AI Dictionary</h2><input id="search" placeholder="Search AI terms..."><div id="terms" class="grid"></div>';function fill(){let q=$("search").value.toLowerCase();$("terms").innerHTML="";terms.filter(t=>t.join(" ").toLowerCase().includes(q)).forEach(t=>{let d=document.createElement("section");d.className="panel";d.innerHTML=`<div class="tag">${t[1]}</div><b>${t[0]}</b><p class="muted" style="font-size:13px">${t[2]}</p>`;$("terms").appendChild(d)})} $("search").oninput=fill;fill()}
+function showProfile(){let badges=[["🧠","First Contact",0],["💬","Prompt Master",1],["🔡","Token Decoder",2],["🔌","API Explorer",3],["🌐","MCP Specialist",4],["👑","Boss Challenger",5]];$("content").innerHTML=`<section class="panel" style="text-align:center"><div style="font-size:55px">🏆</div><div class="tag">PLAYER PROFILE</div><h2>${rank()}</h2><div style="font-size:38px;color:#75e0ec;font-weight:900">${xp}</div><div class="muted">EXPERIENCE POINTS</div><p class="muted">${completed.length} of 7 missions completed</p><div class="grid">${badges.map(b=>`<div class="panel" style="font-size:12px">${b[0]} ${b[1]}<br><span class="muted">${completed.includes(b[2])?"UNLOCKED":"LOCKED"}</span></div>`).join("")}</div><button class="secondary" id="reset" style="margin-top:15px">↻ Restart game progress</button></section>`;$("reset").onclick=()=>{if(confirm("Reset your progress?")){xp=0;completed=[];labPromptDone=false;pipeline=[];go("home")}}}
+document.querySelectorAll("[data-page]").forEach(b=>b.onclick=()=>go(b.dataset.page));render();
+})();
+</script>
+</body>
+</html>
